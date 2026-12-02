@@ -1,0 +1,6 @@
+EduBridge loyihasi RPC mavzusiga quyidagicha moslashtirildi:
+1) Asosiy frontend MVP o'z holicha saqlandi.
+2) rpc_demo/ papkasiga Python + gRPC asosidagi o'quv prototipi qo'shildi.
+3) Prototip talaba profilini olish, loyihalarni qidirish va mos loyihalarni tavsiya qilish RPC metodlarini ko'rsatadi.
+4) Bu gRPC prototipi frontend MVP bilan hali integratsiya qilinmagan; hisobotda bu cheklov ochiq ko'rsatiladi.
+Ishga tushirish bo'yicha ko'rsatma: rpc_demo/README_RPC_UZ.txt

@@ -1,0 +1,38 @@
+EDUBRIDGE RPC INTEGRATSIYALANGAN VERSIYA — ISHGA TUSHIRISH
+
+TALABLAR
+- Node.js 18 yoki undan yangi
+- Python 3.10 yoki undan yangi
+- Birinchi ishga tushirishda internet (paketlarni o'rnatish uchun)
+
+1. ZIP arxivni oching va EduBridge papkasida terminal oching.
+2. Node.js paketlarini o'rnating:
+   npm install
+3. Python gRPC paketlarini o'rnating:
+   python -m pip install -r rpc_demo/requirements.txt
+
+ISHGA TUSHIRISH — 3 TA TERMINAL
+Terminal 1 (EduBridge papkasida):
+   python rpc_demo/server.py
+Terminal 2 (EduBridge papkasida):
+   npm run start:gateway
+Terminal 3: brauzerda quyidagi faylni oching:
+   amaliyot_platforma_updated/index.html
+
+TEKSHIRISH
+- http://127.0.0.1:3000/api/health — gateway holati
+- Talaba ro'yxatdan o'tganda profil gRPC serverga yoziladi.
+- Profil sahifasida ko'nikmalarni kiriting (masalan: python, sql, html, css).
+- Kompaniya yangi loyiha joylashtirganda talab qilinadigan ko'nikmalarni ham kiritsin.
+- Talaba dashboardidagi AI Project Matcher tavsiyalarni gRPC orqali oladi.
+- Talaba ariza yuborganda ariza gRPC serverga yoziladi.
+
+ARXITEKTURA
+Browser (HTML/CSS/JS) -> Node.js HTTP API Gateway -> Python gRPC Server -> rpc_demo/data.json
+Brauzer gRPC portiga bevosita ulanmaydi; gateway gRPC mijoz vazifasini bajaradi.
+
+MUHIM CHEKLOVLAR
+- Bu o'quv MVP. JSON fayl kichik demo uchun; ko'p foydalanuvchili production uchun SQL bazaga almashtirish kerak.
+- Login/parol hali eski frontend demo mexanizmi bilan tekshiriladi; server-side autentifikatsiya, parol xeshlash, token, rollar bo'yicha server avtorizatsiyasi, HTTPS/TLS yo'q.
+- AI Project Matcher tashqi generativ AI emas: gRPC server ko'nikmalar kesishmasi bo'yicha moslik foizini hisoblaydi.
+- RPC server va gateway bir kompyuterda ishlashi kerak.

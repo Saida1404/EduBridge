@@ -1,0 +1,17 @@
+{
+  "name": "edubridge-rpc-mvp",
+  "version": "2.0.0",
+  "private": true,
+  "description": "EduBridge frontend + Node.js HTTP gateway + Python gRPC backend",
+  "scripts": {
+    "start:gateway": "node rpc_demo/gateway.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check amaliyot_platforma_updated/edubridge-core.js && node --check amaliyot_platforma_updated/app.js && node --check amaliyot_platforma_updated/feature_upgrade.js && node --check rpc_demo/gateway.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.12.6",
+    "@grpc/proto-loader": "^0.7.13",
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,31 @@
+syntax = "proto3";
+package edubridge;
+service EduBridgeRpc {
+  rpc GetStudentProfile (StudentRequest) returns (StudentProfile);
+  rpc UpsertStudentProfile (StudentProfileInput) returns (StudentProfile);
+  rpc ListProjects (Empty) returns (ProjectList);
+  rpc CreateProject (ProjectInput) returns (Project);
+  rpc SubmitApplication (ApplicationInput) returns (Application);
+  rpc ListApplications (ApplicationQuery) returns (ApplicationList);
+  rpc UpdateApplicationStatus (ApplicationStatusInput) returns (Application);
+  rpc GetRecommendedProjects (StudentRequest) returns (ProjectList);
+  rpc SendChatMessage (ChatMessageInput) returns (ChatMessage);
+  rpc ListChatMessages (ChatQuery) returns (ChatMessageList);
+}
+message Empty {}
+message StudentRequest { string student_id = 1; }
+message StudentProfileInput { string student_id = 1; string full_name = 2; repeated string skills = 3; string role = 4; }
+message StudentProfile { string student_id = 1; string full_name = 2; repeated string skills = 3; string role = 4; }
+message ProjectInput { string title = 1; string company = 2; string category = 3; string level = 4; string description = 5; string deadline = 6; string owner = 7; repeated string required_skills = 8; }
+message Project { string project_id = 1; string title = 2; string company = 3; string category = 4; string level = 5; string description = 6; string deadline = 7; string owner = 8; repeated string required_skills = 9; int32 match_score = 10; }
+message ProjectList { repeated Project projects = 1; }
+message ApplicationInput { string project_id = 1; string student_id = 2; string student_name = 3; }
+message ApplicationQuery { string student_id = 1; string owner = 2; }
+message ApplicationStatusInput { string application_id = 1; string owner = 2; string status = 3; }
+message Application { string application_id = 1; string project_id = 2; string student_id = 3; string student_name = 4; string status = 5; string created_at = 6; }
+message ApplicationList { repeated Application applications = 1; }
+
+message ChatQuery { string project_id = 1; string student_id = 2; string owner = 3; string requester_id = 4; }
+message ChatMessageInput { string project_id = 1; string student_id = 2; string owner = 3; string sender_id = 4; string sender_name = 5; string text = 6; }
+message ChatMessage { string message_id = 1; string project_id = 2; string student_id = 3; string owner = 4; string sender_id = 5; string sender_name = 6; string text = 7; string created_at = 8; }
+message ChatMessageList { repeated ChatMessage messages = 1; }
